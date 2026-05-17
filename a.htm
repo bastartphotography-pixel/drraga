@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>dr. Arief Rachman Kemal Sp.N — Neurologist Jakarta</title>
+<link href="a_data/css2.css" rel="stylesheet">
+<style>:root {
+  --navy: #030812;
+  --navy2: #060e1d;
+  --navy3: #0a172e;
+  --teal: #00f2d1;
+  --teal2: #00d4b4;
+  --teal3: #008f7d;
+  --amber: #f0b429;
+  --amber2: #ffd166;
+  --white: #ffffff;
+  --gray: #94a3b8;
+  --gray2: #64748b;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --teal-glass: rgba(0, 242, 209, 0.05);
+  --r: 24px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ——— MESH BACKGROUND ——— */
+.bg-mesh {
+  position: fixed; inset: 0; z-index: -1;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(0, 242, 209, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(240, 180, 41, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(10, 23, 46, 1) 0%, var(--navy) 100%);
+}
+
+/* ——— SCROLLBAR ——— */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--teal3); border-radius: 10px; }
+
+/* ——— NAV ——— */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 80px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#nav.scrolled {
+  padding: 16px 80px;
+  background: rgba(3, 8, 18, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links { display: flex; align-items: center; gap: 40px; }
+.nav-links a {
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+  color: rgba(255,255,255,0.5); text-decoration: none;
+  transition: all 0.3s; position: relative;
+}
+.nav-links a:hover { color: var(--teal); }
+.nav-links a::after {
+  content: ""; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 2px; background: var(--teal); transition: width 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+
+.nav-btn {
+  background: var(--teal) !important;
+  color: var(--navy) !important; font-weight: 700 !important;
+  padding: 10px 24px; border-radius: 100px;
+  box-shadow: 0 4px 15px rgba(0, 242, 209, 0.3);
+  transition: all 0.3s !important;
+}
+.nav-btn:hover { transform: translateY(-2px) scale(1.02) !important; box-shadow: 0 8px 25px rgba(0, 242, 209, 0.4); }
+
+/* HAMBURGER */
+.ham { display: none; flex-direction: column; gap: 6px; cursor: pointer; }
+.ham span { display: block; width: 24px; height: 2px; background: var(--white); transition: 0.3s; }
+
+/* ——— HERO ——— */
+#hero {
+  min-height: 100vh; display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  padding: 140px 80px 80px; position: relative;
+}
+.hero-left { display: flex; flex-direction: column; justify-content: center; }
+
+.status-chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600;
+  color: var(--teal); background: var(--teal-glass);
+  border: 1px solid rgba(0, 242, 209, 0.2);
+  padding: 8px 20px; border-radius: 100px;
+  margin-bottom: 32px; width: fit-content;
+}
+.dot-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 242, 209, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(0, 242, 209, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 242, 209, 0); } }
+
+.hero-h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(48px, 6vw, 84px);
+  font-weight: 700; line-height: 1.1;
+  color: var(--white); margin-bottom: 12px; letter-spacing: -0.01em;
+}
+.hero-h1 span { color: var(--amber2); font-style: italic; display: block; }
+.hero-sp {
+  font-family: "DM Sans", sans-serif;
+  font-size: 18px; color: var(--gray);
+  font-weight: 400; margin-bottom: 36px; letter-spacing: 0.05em;
+}
+.hero-desc {
+  font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.6);
+  max-width: 540px; margin-bottom: 48px;
+}
+.hero-desc strong { color: var(--white); font-weight: 600; border-bottom: 1px solid var(--teal); }
+
+.stats-row {
+  display: flex; gap: 40px; margin-bottom: 48px;
+}
+.stat-item { display: flex; flex-direction: column; }
+.stat-n {
+  font-family: "Playfair Display", serif;
+  font-size: 48px; font-weight: 700; color: var(--white); line-height: 1;
+}
+.stat-n sup { font-size: 24px; color: var(--teal); }
+.stat-l { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--gray2); margin-top: 8px; }
+
+.hero-right { display: flex; align-items: center; justify-content: flex-end; }
+.photo-frame { position: relative; width: 100%; max-width: 420px; }
+.photo-blob {
+  position: absolute; inset: -10%; z-index: -1;
+  background: radial-gradient(circle, rgba(0, 242, 209, 0.15) 0%, transparent 70%);
+  filter: blur(40px); animation: morph 15s ease-in-out infinite;
+}
+@keyframes morph {
+  0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+  50% { border-radius: 70% 30% 50% 50% / 30% 60% 40% 70%; }
+}
+.photo-card {
+  aspect-ratio: 4/5; width: 100%; border-radius: var(--r);
+  overflow: hidden; border: 1px solid var(--glass-border);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+  position: relative; transition: transform 0.5s;
+}
+.photo-card:hover { transform: translateY(-10px) rotate(1deg); }
+.photo-card img { width: 100%; height: 100%; object-fit: cover; }
+.photo-card::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(3, 8, 18, 0.8) 0%, transparent 40%);
+}
+.floating-tag {
+  position: absolute; bottom: 24px; right: -20px;
+  background: var(--navy2); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px); padding: 16px 24px; border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 2;
+}
+.floating-tag .tag-h { font-size: 10px; color: var(--teal); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+.floating-tag .tag-v { font-family: "Playfair Display", serif; font-size: 16px; font-weight: 600; color: var(--white); }
+
+/* ——— SECTIONS ——— */
+section { padding: 140px 80px; position: relative; overflow: hidden; }
+.section-header { margin-bottom: 80px; }
+.eyebrow {
+  display: flex; align-items: center; gap: 15px;
+  font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 20px; font-weight: 700;
+}
+.eyebrow::after { content: ""; width: 40px; height: 1px; background: var(--teal); opacity: 0.5; }
+.sec-h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 4vw, 56px); font-weight: 700;
+  color: var(--white); line-height: 1.1; margin-bottom: 24px;
+}
+.sec-h2 em { color: var(--amber2); font-style: italic; }
+.sec-sub { font-size: 16px; color: var(--gray); max-width: 600px; line-height: 1.8; }
+
+/* ——— EXPERIENCE ——— */
+.timeline { position: relative; max-width: 1000px; }
+.timeline::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 1px; background: linear-gradient(to bottom, var(--teal), var(--navy)); opacity: 0.2;
+}
+.tl-item { position: relative; padding: 0 0 80px 60px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot {
+  position: absolute; left: -5px; top: 10px;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--teal);
+  box-shadow: 0 0 20px var(--teal);
+}
+.tl-period {
+  font-size: 12px; font-weight: 700; color: var(--teal);
+  letter-spacing: 0.1em; margin-bottom: 8px;
+}
+.tl-content {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: var(--r); padding: 40px; backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+.tl-content:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(0, 242, 209, 0.3);
+  transform: translateX(10px);
+}
+.tl-hospital { font-size: 12px; color: var(--gray2); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+.tl-role {
+  font-family: "Playfair Display", serif;
+  font-size: 28px; font-weight: 600; color: var(--white); margin-bottom: 20px;
+}
+.tl-tags { display: flex; gap: 10px; margin-bottom: 24px; }
+.tag {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.1); color: var(--gray);
+}
+.tag.gold { border-color: rgba(240, 180, 41, 0.3); color: var(--amber2); background: rgba(240, 180, 41, 0.05); }
+
+.tl-subs { display: grid; gap: 12px; }
+.tl-sub {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 14px; color: rgba(255,255,255,0.5);
+}
+.tl-sub::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); opacity: 0.6; }
+
+/* ——— EDUCATION CARDS ——— */
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.edu-card {
+  position: relative; padding: 50px; border-radius: var(--r);
+  background: var(--glass); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.edu-card:hover {
+  transform: translateY(-12px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(240, 180, 41, 0.4);
+}
+.edu-card::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+  background: linear-gradient(90deg, var(--teal), var(--amber));
+  border-radius: var(--r) var(--r) 0 0;
+}
+.edu-yr-bg {
+  position: absolute; bottom: 10px; right: 20px;
+  font-family: "Playfair Display", serif; font-size: 120px; font-weight: 800;
+  color: var(--white); opacity: 0.03; line-height: 1; pointer-events: none;
+}
+.edu-badge {
+  font-size: 11px; font-weight: 700; color: var(--amber);
+  text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 20px;
+}
+.edu-deg {
+  font-family: "Playfair Display", serif; font-size: 32px;
+  font-weight: 600; color: var(--white); margin-bottom: 12px; line-height: 1.2;
+}
+.edu-school { font-size: 16px; color: var(--gray); font-weight: 500; }
+
+/* ——— SKILLS SECTION ——— */
+.skills-container {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 100px;
+  background: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border);
+  padding: 60px; border-radius: var(--r); backdrop-filter: blur(20px);
+}
+.skill-group-h {
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.2em;
+  color: var(--amber2); margin-bottom: 40px; padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.skill-item { margin-bottom: 30px; }
+.skill-info { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+.skill-n { font-weight: 600; color: var(--white); }
+.skill-p { color: var(--teal); font-weight: 700; }
+.skill-bar { height: 6px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; }
+.skill-progress {
+  height: 100%; background: linear-gradient(90deg, var(--teal3), var(--teal));
+  width: 0; transition: width 2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.org-card {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.org-card:last-child { border-bottom: none; }
+.org-name { font-size: 15px; color: rgba(255,255,255,0.8); font-weight: 500; }
+.org-year { font-size: 11px; color: var(--teal); font-weight: 700; background: var(--teal-glass); padding: 4px 12px; border-radius: 100px; }
+
+/* ——— TRAINING DYNAMIC GRID ——— */
+.training-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.tr-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  padding: 32px; border-radius: 20px; backdrop-filter: blur(10px);
+  transition: all 0.3s ease; position: relative;
+}
+.tr-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--teal);
+  transform: scale(1.02);
+}
+.tr-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.tr-year { font-size: 11px; font-weight: 700; color: var(--navy); background: var(--teal); padding: 4px 12px; border-radius: 100px; }
+.tr-loc { font-size: 10px; color: var(--gray2); text-transform: uppercase; letter-spacing: 0.1em; }
+.tr-title { font-size: 16px; font-weight: 500; color: var(--white); line-height: 1.5; }
+
+/* ——— FOOTER ——— */
+footer {
+  padding: 100px 80px 40px; background: rgba(3, 8, 18, 0.9);
+  border-top: 1px solid var(--glass-border);
+}
+.footer-top {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 80px;
+}
+.foot-logo { font-family: "Playfair Display", serif; font-size: 32px; font-weight: 700; color: var(--white); font-style: italic; margin-bottom: 15px; }
+.foot-logo span { color: var(--amber); }
+.foot-tagline { color: var(--gray); font-size: 14px; letter-spacing: 0.05em; }
+.foot-contact { text-align: right; }
+.foot-email { font-size: 20px; color: var(--teal); font-weight: 600; text-decoration: none; display: block; margin-bottom: 10px; }
+.foot-addr { color: var(--gray2); font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.05);
+  font-size: 12px; color: rgba(255,255,255,0.2);
+}
+
+/* ——— REVEAL ANIMATIONS ——— */
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* ——— MOBILE ——— */
+@media (max-width: 1024px) {
+  #nav { padding: 20px 40px; }
+  #hero { grid-template-columns: 1fr; padding: 120px 40px 60px; text-align: center; }
+  .hero-left { align-items: center; }
+  .hero-desc { margin-left: auto; margin-right: auto; }
+  .hero-right { justify-content: center; margin-top: 60px; }
+  .photo-frame { max-width: 340px; }
+  .stats-row { justify-content: center; }
+  section { padding: 100px 40px; }
+  .edu-grid, .skills-container { grid-template-columns: 1fr; gap: 40px; }
+  .footer-top { flex-direction: column; align-items: center; text-align: center; gap: 40px; }
+  .foot-contact { text-align: center; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .ham { display: flex; }
+  .hero-h1 { font-size: 40px; }
+  .tl-content { padding: 30px 20px; }
+  .edu-card { padding: 30px; }
+  .stat-n { font-size: 36px; }
+}</style>
+<style data-stitch-injected="">
+  /* For Webkit Browsers (Chrome, Safari, Edge) */
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* For Firefox */
+  html {
+    scrollbar-width: none;
+  }
+
+  /* For IE/Edge */
+  body {
+    -ms-overflow-style: none;
+    min-height: auto !important;
+  }
+</style><script data-stitch-injected="">(function Re(){window.addEventListener(`message`,async function(e){let t=e.data;if(!t||t.type!==`capture_screenshot`||e.source!==window.parent)return;let n=t.requestId,r=t.captureEngineSource,i=t.options||{},a=window.innerWidth,o=window.innerHeight,s=window.scrollX,c=window.scrollY,l=document.documentElement,u=l.style.width,d=l.style.height,f=l.style.overflow,p=l.style.position;try{if(!window.snapdom&&r){let e=document.createElement(`script`);e.setAttribute(`data-stitch-injected`,``),e.textContent=r,document.head.appendChild(e)}let e=window.snapdom;if(!e){window.parent.postMessage({type:`screenshot_error`,requestId:n,errorCode:`CAPTURE_ENGINE_UNAVAILABLE`,error:`Capture engine not available. Ensure source is sent with the capture request.`},`*`);return}let t=i.exclude||[`[data-stitch-injected]`];window.scrollTo(0,0),l.style.width=a+`px`,l.style.height=o+`px`,l.style.overflow=`hidden`,l.style.position=`relative`;let u=(await(await e(document.documentElement,{exclude:t,embedFonts:!0,scale:i.scale||1,quality:i.quality||1,plugins:[{name:`stitch-viewport-clip`,afterClone:function(e){let t=e.clone;if(!(t instanceof HTMLElement))return;t.style.position=`relative`,t.style.width=a+`px`,t.style.height=o+`px`,t.style.overflow=`hidden`;let n=[],r=t.querySelectorAll(`*`);for(let e=0;e<r.length;e++){let t=r[e];t instanceof HTMLElement&&(t.style.position||(t.__snapdomComputedStyle||window.getComputedStyle(t)).position)===`fixed`&&n.push(t)}if(s!==0||c!==0){let e=t.querySelector(`body`);e&&(e.style.marginTop=-c+`px`,e.style.marginLeft=-s+`px`)}for(let e=0;e<n.length;e++)n[e].style.position=`absolute`,t.appendChild(n[e])}}]})).toCanvas({width:a,height:o})).toDataURL(`image/png`);window.parent.postMessage({type:`screenshot_captured`,requestId:n,dataUrl:u,width:a,height:o},`*`)}catch(e){window.parent.postMessage({type:`screenshot_error`,requestId:n,error:e instanceof Error?e.message:String(e)},`*`)}finally{l.style.width=u,l.style.height=d,l.style.overflow=f,l.style.position=p,window.scrollTo(s,c)}})})();</script><script data-stitch-injected="">(function Ve(){let e=`__stitch-highlight-css`,t=`stitch-highlight-element`,n=null;function r(){if(document.getElementById(e))return;let n=document.createElement(`style`);n.id=e,n.textContent=[`@keyframes stitch-highlight-pulse {`,`  0%, 100% { box-shadow: 0 0 0 3px rgba(113,105,237,0.8), 0 0 12px 4px rgba(113,105,237,0.3); }`,`  50%      { box-shadow: 0 0 0 3px rgba(113,105,237,0.4), 0 0 6px 2px rgba(113,105,237,0.15); }`,`}`,`.`+t+` {`,`  outline: 3px solid rgba(113,105,237,0.8) !important;`,`  outline-offset: 2px !important;`,`  animation: stitch-highlight-pulse 1.5s ease-in-out infinite !important;`,`  border-radius: inherit;`,`}`].join(`
+`),document.head.appendChild(n)}function i(e){let t=e.toLowerCase().trim(),n=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT,null),r=null,i=-1,a=n.nextNode();for(;a;){if((a.textContent||``).trim().toLowerCase().includes(t)){let e=0,t=a.parentElement;for(;t;)e++,t=t.parentElement;e>i&&(i=e,r=a)}a=n.nextNode()}return r}function a(e){setTimeout(function(){let t=e.getBoundingClientRect(),n=window.innerWidth||1,r=window.innerHeight||1;window.parent.postMessage({type:`stitch:highlight-element-rect`,normalizedX:(t.left+t.width/2)/n,normalizedY:(t.top+t.height/2)/r,normalizedWidth:t.width/n,normalizedHeight:t.height/r},`*`)},400)}window.addEventListener(`message`,function(e){if(!e.data||e.data.type!==`stitch:highlight-element`)return;n&&=(n.classList.remove(t),null);let{text:o,selector:s}=e.data;if(!o&&!s)return;r();let c=null;if(o&&(c=i(o)),!c&&s)try{c=document.querySelector(s)}catch{}c&&(c.classList.add(t),c.scrollIntoView({behavior:`smooth`,block:`center`}),n=c,a(c))})})();</script><script data-stitch-injected="">
+        window.__PROTOTYPE_LINKS__ = [{"xpath":"//div[contains(@class, 'tl-hospital') and contains(text(), 'National Brain Center')]/ancestor::div[contains(@class, 'tl-content')]","targetScreenId":"ec0d7c5254e44ba38e3dd4b63b2739d7","state":"1","transition":"push"},{"xpath":"//div[contains(@class, 'floating-tag')]","targetScreenId":"ec0d7c5254e44ba38e3dd4b63b2739d7","state":"1","transition":"push"}];
+        window.__PROTOTYPE_INITIAL_STATE__ = "1";
+        window.__HOTSPOTS_INITIAL__ = false;
+        
+  (function() {
+    const SCRIPT_VERSION = '2.0.0 - Unified Run/Connect';
+
+    // --- Cleanup Previous Instance ---
+    if (window.__PROTOTYPE_V2_CLEANUP__ && typeof window.__PROTOTYPE_V2_CLEANUP__ === 'function') {
+      window.__PROTOTYPE_V2_CLEANUP__();
+    }
+
+    // --- Configuration ---
+    const HOVER_CLASS = 'interactive-hover';
+    const SELECTED_CLASS = 'interactive-selected';
+    const CONNECTED_CLASS = 'interactive-connected';
+    const RUN_LINK_CLASS = 'prototype-link-hover';
+    const HOTSPOT_CLASS = 'prototype-hotspot';
+    
+    // Style IDs
+    const CONNECT_STYLE_ID = 'interactive-mode-styles';
+    const RUN_STYLE_ID = 'prototype-run-styles';
+
+    // Tags that support inline text editing via double-click
+    var TEXT_EDITABLE_TAGS = {
+      H1:1, H2:1, H3:1, H4:1, H5:1, H6:1,
+      P:1, SPAN:1, BUTTON:1, A:1, LABEL:1,
+      LI:1, TD:1, TH:1, BLOCKQUOTE:1
+    };
+
+    // State
+    let mode = 'run'; // 'run' | 'connect'
+    let currentState = window.__PROTOTYPE_INITIAL_STATE__ || '1';
+    let links = window.__PROTOTYPE_LINKS__ || [];
+    let hotspotsVisible = window.__HOTSPOTS_INITIAL__ !== undefined ? window.__HOTSPOTS_INITIAL__ : true;
+    let selectedElement = null;
+    let interactive = true; // false when parent UI (edit dialog) should suppress iframe interactions
+
+    // --- Helper: XPath Evaluator ---
+    function getElementByXPath(xpath) {
+      const evaluate = (expr) => {
+        try {
+          return document.evaluate(
+            expr, 
+            document, 
+            null, 
+            XPathResult.FIRST_ORDERED_NODE_TYPE, 
+            null
+          ).singleNodeValue;
+        } catch (e) {
+          console.warn('XPath evaluation failed:', expr, e);
+          return null;
+        }
+      };
+
+      // 1. Try direct evaluation
+      let result = evaluate(xpath);
+      
+      // 2. Try lowercased evaluation
+      if (!result) {
+        const lower = xpath.toLowerCase();
+        if (lower !== xpath) {
+             result = evaluate(lower);
+        }
+      }
+
+      // 3. Manual Traversal Fallback (Robust against case/browser quirks)
+      if (!result) {
+        try {
+          const parts = xpath.split('/').filter(p => p && p !== 'html'); // internal path often starts after html? or includes it. 
+          // Our getXPath returns e.g. "id('foo')" or "body/div[1]..."
+          
+          if (xpath.startsWith('id(')) {
+             // Already handled by evaluate usually, but manual fallback:
+             const idContent = xpath.match(/id("([^"]+)")/);
+             if (idContent && idContent[1]) {
+               return document.getElementById(idContent[1]);
+             }
+          }
+
+          let current = document.body; // Start at body? Or root?
+          // If path starts with "body", we start at document.body and consume it? 
+          // getXPathForElement returns "body/div[1]" if starting at body.
+          // So if parts[0] is "body", we use current=document.body and shift.
+          
+          if (parts[0].toLowerCase().startsWith('body')) {
+             parts.shift();
+          } else if (parts[0].toLowerCase().startsWith('html')) {
+             parts.shift();
+             if (parts.length > 0 && parts[0].toLowerCase().startsWith('body')) parts.shift();
+          }
+
+          for (const part of parts) {
+             // part is like "div[2]" or "span" (implies [1])
+             const match = part.match(/^([a-z0-9-_]+)(?:[(d+)])?$/i);
+             if (!match) {
+               current = null;
+               break;
+             }
+             
+             const tagName = match[1].toUpperCase();
+             const index = match[2] ? parseInt(match[2], 10) : 1;
+             
+             // Find nth child with this tag
+             let count = 0;
+             let found = null;
+             const children = current.children; // .children only includes Elements (skips text), which matches XPath element indexing usually?
+             // Wait, XPath "div[2]" means 2nd child that IS a div.
+             // .children is all elements.
+             
+             for (let i = 0; i < children.length; i++) {
+               const child = children[i];
+               if (child.tagName === tagName) {
+                 count++;
+                 if (count === index) {
+                   found = child;
+                   break;
+                 }
+               }
+             }
+             
+             if (!found) {
+               current = null; 
+               break;
+             }
+             current = found;
+          }
+          
+          if (current) result = current;
+          
+        } catch(e) {
+          console.warn('Manual XPath traversal failed:', e);
+        }
+      }
+
+      return result;
+    }
+
+    // --- Helper: Get XPath for Element (Reverse) ---
+    function getXPathForElement(element) {
+      if (element.id !== '') return 'id("' + element.id + '")';
+      if (element === document.body) return element.tagName.toLowerCase();
+
+      let ix = 0;
+      const siblings = element.parentNode ? element.parentNode.childNodes : [];
+      
+      for (let i = 0; i < siblings.length; i++) {
+        const sibling = siblings[i];
+        if (sibling === element) {
+          return getXPathForElement(element.parentNode) + '/' + element.tagName.toLowerCase() + '[' + (ix + 1) + ']';
+        }
+        if (sibling.nodeType === 1 && sibling.tagName === element.tagName) {
+          ix++;
+        }
+      }
+    }
+
+    // --- Position-safe class helpers ---
+    // position:relative is only needed for "static" elements so that
+    // z-index and ::before labels work.  Fixed/sticky/absolute elements
+    // already support z-index, so overriding their position breaks layout
+    // (e.g. a fixed header collapses into normal flow and disappears).
+    var REPOSITION_ATTR = 'data-interactive-reposition';
+
+    function addInteractiveClass(el, cls) {
+      var needsReposition = window.getComputedStyle(el).position === 'static';
+      el.classList.add(cls);
+      if (needsReposition) {
+        el.setAttribute(REPOSITION_ATTR, '');
+      }
+    }
+
+    function removeInteractiveClass(el, cls) {
+      el.classList.remove(cls);
+      // Only remove reposition attr if no other interactive class remains
+      if (!el.classList.contains(HOVER_CLASS) &&
+          !el.classList.contains(SELECTED_CLASS) &&
+          !el.classList.contains(CONNECTED_CLASS)) {
+        el.removeAttribute(REPOSITION_ATTR);
+      }
+    }
+
+    // --- CSS Injection ---
+    function injectConnectStyles() {
+      if (document.getElementById(CONNECT_STYLE_ID)) return;
+
+      const css = `
+        /* Cursor change for the whole page */
+        body[data-mode="connect"] {
+          cursor: crosshair !important;
+        }
+
+        /* position:relative only for originally-static elements (via JS attr) */
+        [${REPOSITION_ATTR}] {
+          position: relative;
+        }
+
+        /* Connected State - Blue/Green (Persistent) */
+        .${CONNECTED_CLASS} {
+          outline: 2px dashed #4287f5 !important;
+          z-index: 9990; 
+        }
+
+        /* Hover State - Blurple */
+        .${HOVER_CLASS} {
+          outline: 2px solid #5E56E7 !important;
+          z-index: 9999;
+        }
+
+        /* Selected State - Same Blurple (Persistent) */
+        .${SELECTED_CLASS} {
+          outline: 2px solid #5E56E7 !important;
+          box-shadow: 0 0 0 2px #5E56E7 !important;
+          z-index: 10000;
+        }
+
+        /* Label Tag */
+        .${CONNECTED_CLASS}::before,
+        .${HOVER_CLASS}::before,
+        .${SELECTED_CLASS}::before {
+          content: attr(data-interactive-label);
+          position: absolute;
+          top: -24px;
+          left: -2px;
+          padding: 2px 8px;
+          font-size: 12px !important;
+          line-height: 1 !important;
+          height: auto !important;
+          display: block !important;
+          font-family: monospace !important;
+          font-weight: normal !important;
+          font-style: normal !important;
+          text-transform: none !important;
+          letter-spacing: normal !important;
+          border-radius: 4px 4px 0 0;
+          white-space: nowrap;
+          pointer-events: none;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+          z-index: 10001;
+        }
+
+        /* Specific Colors for Labels */
+        .${CONNECTED_CLASS}::before {
+          background: #4287f5;
+          color: white;
+          content: "Connected"; 
+        }
+        
+        .${HOVER_CLASS}::before,
+        .${SELECTED_CLASS}::before {
+          background: #5E56E7;
+          color: white;
+        }
+      `;
+
+      const style = document.createElement('style');
+      style.id = CONNECT_STYLE_ID;
+      style.textContent = css;
+      document.head.appendChild(style);
+    }
+
+    function injectRunStyles() {
+      if (document.getElementById(RUN_STYLE_ID)) return;
+      const style = document.createElement('style');
+      style.id = RUN_STYLE_ID;
+      style.textContent = `
+        .${RUN_LINK_CLASS} { cursor: pointer !important; }
+        .${HOTSPOT_CLASS} {
+          outline: 2px dashed rgba(66, 135, 245, 0.7) !important;
+          outline-offset: 2px;
+          animation: hotspot-pulse 2s ease-in-out infinite;
+        }
+        @keyframes hotspot-pulse {
+          0%, 100% { outline-color: rgba(66, 135, 245, 0.5); }
+          50% { outline-color: rgba(66, 135, 245, 0.9); }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // --- Core Logic: Connect Mode ---
+    function updateConnectMode() {
+      document.body.setAttribute('data-mode', 'connect');
+      injectConnectStyles();
+      highlightConnections();
+      
+      // Clear run mode artifacts
+      document.querySelectorAll('.' + RUN_LINK_CLASS).forEach(el => el.classList.remove(RUN_LINK_CLASS));
+    }
+
+    function highlightConnections() {
+      // Clear existing
+      document.querySelectorAll('.' + CONNECTED_CLASS).forEach(el => {
+         removeInteractiveClass(el, CONNECTED_CLASS);
+         el.removeAttribute('data-interactive-label');
+      });
+
+      // Highlight based on current state links? 
+      // Or ALL links for this screen? Usually all links for this screen logic.
+      // But we receive potentially filtered links. 
+      // For now, let's use all links passed to us.
+      if (!links) {
+        return;
+      }
+
+      links.forEach(link => {
+        // Show all connections in Connect mode, regardless of state
+        // if (link.state !== '1') return;
+
+        try {
+           let safeXpath = link.xpath;
+           if (!safeXpath.startsWith('/') && !safeXpath.startsWith('id(')) {
+             safeXpath = '//' + safeXpath;
+           }
+
+           const element = getElementByXPath(safeXpath);
+           if (element) {
+             addInteractiveClass(element, CONNECTED_CLASS);
+             element.setAttribute('data-interactive-label', 'Connected');
+           }
+        } catch (e) {}
+      });
+    }
+    
+    function handleConnectHover(e) {
+      if (mode !== 'connect') return;
+      // Don't show hover borders when interactions are paused or element is selected
+      if (!interactive || selectedElement) return;
+      
+      // Cleanup previous hover
+      document.querySelectorAll('.' + HOVER_CLASS).forEach(el => {
+         removeInteractiveClass(el, HOVER_CLASS);
+         el.removeAttribute('data-interactive-label');
+      });
+
+      const target = e.target;
+      if (target === document.body || target === document.documentElement) return;
+
+      // Skip page-level wrappers — they create stacking contexts that
+      // cover fixed/sticky headers and footers.
+      var SKIP_HOVER = { MAIN:1, BODY:1, HTML:1 };
+      if (SKIP_HOVER[target.tagName]) return;
+
+      // Don't hover if selected
+      if (target.classList.contains(SELECTED_CLASS)) return;
+
+      addInteractiveClass(target, HOVER_CLASS);
+      
+      // Determine label
+      let label = 'Select';
+      if (target.classList.contains(CONNECTED_CLASS)) label = 'Connected';
+      
+      target.setAttribute('data-interactive-label', label);
+    }
+
+    function handleConnectClick(e) {
+      if (mode !== 'connect') return;
+
+      // Don't intercept clicks originating from contentEditable elements.
+      // When editing text in a <button> or <a>, pressing Space fires a
+      // synthetic click; we must still preventDefault() to block form
+      // submission / navigation, but skip the selection logic so the
+      // space character is inserted normally.
+      const target = e.target;
+      if (target && (target.isContentEditable || target.closest?.('[contenteditable]'))) {
+        e.preventDefault();
+        return;
+      }
+
+      e.preventDefault();
+      e.stopPropagation();
+      if (!interactive) return;
+
+      // If an element is already selected, deselect it (click anywhere to dismiss)
+      if (selectedElement) {
+        removeInteractiveClass(selectedElement, SELECTED_CLASS);
+        selectedElement.removeAttribute('data-interactive-label');
+        selectedElement = null;
+        window.parent.postMessage({ type: 'elementDeselected' }, '*');
+        return;
+      }
+
+      // target is already declared above
+      
+      // Toggle selection
+      if (target.classList.contains(SELECTED_CLASS)) {
+        // Deselect
+        removeInteractiveClass(target, SELECTED_CLASS);
+        target.removeAttribute('data-interactive-label');
+        selectedElement = null;
+        
+        window.parent.postMessage({
+          type: 'elementDeselected' 
+        }, '*');
+
+        // Re-apply hover if mouse is still there?
+      } else {
+        // Clear previous selection
+        if (selectedElement) {
+           removeInteractiveClass(selectedElement, SELECTED_CLASS);
+           selectedElement.removeAttribute('data-interactive-label');
+        }
+
+        // Skip page-level container wrappers — clicking on padding of a
+        // <main> or <body> selects the container which produces a useless
+        // overlay. We intentionally keep HEADER, FOOTER, NAV, SECTION
+        // etc. selectable since users may want to edit them directly.
+        var SKIP_TAGS = { MAIN:1, BODY:1, HTML:1 };
+        if (SKIP_TAGS[target.tagName] && target.children.length > 0) {
+          selectedElement = null;
+          return;
+        }
+        
+        selectedElement = target;
+        addInteractiveClass(selectedElement, SELECTED_CLASS);
+        selectedElement.setAttribute('data-interactive-label', 'Selected');
+        
+        // Remove hover class to avoid double border
+        removeInteractiveClass(selectedElement, HOVER_CLASS);
+
+        // Send to parent
+        const xpath = getXPathForElement(selectedElement);
+        const rect = selectedElement.getBoundingClientRect();
+
+        // Check if clicked element matches any stored link (resolve stored xpaths to compare DOM nodes)
+        let storedXpath = null;
+        if (links && links.length > 0) {
+          for (const link of links) {
+            try {
+              let safeXpath = link.xpath;
+              if (!safeXpath.startsWith('/') && !safeXpath.startsWith('id(')) {
+                safeXpath = '//' + safeXpath;
+              }
+              const el = getElementByXPath(safeXpath);
+              if (el === selectedElement) {
+                storedXpath = link.xpath;
+                break;
+              }
+            } catch (err) {}
+          }
+        }
+
+        window.parent.postMessage({
+          type: 'elementClicked',
+          payload: { 
+            xpath: storedXpath || xpath,
+            tagName: selectedElement.tagName,
+            text: (selectedElement.textContent || '').substring(0, 100),
+            attributes: Array.from(selectedElement.attributes).map(a => a.name + '="' + a.value + '"').join(' '),
+            outerHTML: (selectedElement.outerHTML || '').substring(0, 500),
+            hasBackgroundImage: !!(selectedElement.style && selectedElement.style.backgroundImage && selectedElement.style.backgroundImage.includes('url(')),
+            rect: {
+              x: rect.x,
+              y: rect.y,
+              width: rect.width,
+              height: rect.height,
+              top: rect.top,
+              right: rect.right,
+              bottom: rect.bottom,
+              left: rect.left
+            }
+          }
+        }, '*');
+      }
+    }
+
+    // --- Core Logic: Run Mode ---
+    function updateRunMode() {
+      document.body.removeAttribute('data-mode');
+      injectRunStyles();
+      addRunInteractivity();
+      
+      // Clear connect mode artifacts
+      document.querySelectorAll('.' + HOVER_CLASS).forEach(el => {
+          removeInteractiveClass(el, HOVER_CLASS);
+          el.removeAttribute('data-interactive-label');
+      });
+       document.querySelectorAll('.' + SELECTED_CLASS).forEach(el => {
+          removeInteractiveClass(el, SELECTED_CLASS);
+          el.removeAttribute('data-interactive-label');
+      });
+      document.querySelectorAll('.' + CONNECTED_CLASS).forEach(el => {
+          removeInteractiveClass(el, CONNECTED_CLASS);
+          el.removeAttribute('data-interactive-label');
+      });
+    }
+
+    // Timer handle for pending hotspot scans — ensures only one scan is active
+    var _hotspotTimer = null;
+
+    function addRunInteractivity(retryCount) {
+      if (!links) return;
+      retryCount = retryCount || 0;
+
+      // Cancel any pending retry to prevent overlapping scans
+      if (_hotspotTimer) {
+        clearTimeout(_hotspotTimer);
+        _hotspotTimer = null;
+      }
+      
+      // 1. Clear existing
+      document.querySelectorAll('.' + RUN_LINK_CLASS).forEach(el => {
+        el.classList.remove(RUN_LINK_CLASS);
+        el.classList.remove(HOTSPOT_CLASS);
+      });
+
+      // 2. Add highlights
+      var foundCount = 0;
+      for (const link of links) {
+        const isExact = (link.state === currentState);
+        const isDefault = (link.state === '1');
+        if (!isExact && !isDefault) continue;
+
+        try {
+          let safeXpath = link.xpath;
+          if (!safeXpath.startsWith('/') && !safeXpath.startsWith('id(')) {
+            safeXpath = '//' + safeXpath;
+          }
+          const el = getElementByXPath(safeXpath);
+          if (el) {
+            el.classList.add(RUN_LINK_CLASS);
+            if (hotspotsVisible) el.classList.add(HOTSPOT_CLASS);
+            foundCount++;
+          }
+        } catch (err) {}
+      }
+
+
+
+      // Retry with increasing delays if we have links but couldn't find elements
+      if (links.length > 0 && foundCount === 0 && retryCount < 5) {
+        var delays = [100, 200, 400, 600, 1000];
+        _hotspotTimer = setTimeout(function() {
+          _hotspotTimer = null;
+          addRunInteractivity(retryCount + 1);
+        }, delays[retryCount]);
+      }
+    }
+
+    function toggleHotspots(show) {
+      hotspotsVisible = show;
+      document.querySelectorAll('.' + RUN_LINK_CLASS).forEach(el => {
+        if (show) el.classList.add(HOTSPOT_CLASS);
+        else el.classList.remove(HOTSPOT_CLASS);
+      });
+    }
+
+    function handleRunClick(e) {
+      if (mode !== 'run') return;
+      
+      // Prevent default navigation for all links
+      const anchor = e.target.closest('a');
+      if (anchor) {
+        e.preventDefault();
+      }
+
+      if (!links || links.length === 0) return;
+
+      let bestLink = null;
+      let bestPriority = 0;
+
+      for (const link of links) {
+        const isExact = (link.state === currentState);
+        const isDefault = (link.state === '1');
+        if (!isExact && !isDefault) continue;
+
+        try {
+          let safeXpath = link.xpath;
+          if (!safeXpath.startsWith('/') && !safeXpath.startsWith('id(')) {
+            safeXpath = '//' + safeXpath;
+          }
+          const el = getElementByXPath(safeXpath);
+          
+          if (el && (el === e.target || el.contains(e.target))) {
+            const priority = isExact ? 2 : 1;
+            if (priority > bestPriority) {
+              bestLink = link;
+              bestPriority = priority;
+            }
+          }
+        } catch (err) {
+            console.error('Error checking link:', link, err);
+        }
+      }
+
+      if (bestLink) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.parent.postMessage({
+          type: 'navigate',
+          payload: {
+            targetScreenId: bestLink.targetScreenId,
+            transition: bestLink.transition
+          }
+        }, '*');
+      }
+    }
+
+    // --- Main Event Dispatcher ---
+    function onMouseOver(e) {
+      if (mode === 'connect') handleConnectHover(e);
+    }
+
+    function onClick(e) {
+      // Notify parent of any click inside the iframe (used to dismiss
+      // the welcome message — iframe clicks don't bubble to parent DOM)
+      window.parent.postMessage({ type: 'iframeClicked' }, '*');
+      if (mode === 'connect') handleConnectClick(e);
+      else if (mode === 'run') handleRunClick(e);
+    }
+
+    function onDblClick(e) {
+      if (mode !== 'connect' || !interactive) return;
+
+      var target = e.target;
+      if (!target || target === document.body || target === document.documentElement) return;
+
+      // Only trigger for text-editable elements
+      if (!TEXT_EDITABLE_TAGS[target.tagName]) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      var xpath = getXPathForElement(target);
+
+      // Check if clicked element matches a stored link xpath
+      var storedXpath = null;
+      if (links && links.length > 0) {
+        for (var i = 0; i < links.length; i++) {
+          try {
+            var safeXpath = links[i].xpath;
+            if (!safeXpath.startsWith('/') && !safeXpath.startsWith('id(')) {
+              safeXpath = '//' + safeXpath;
+            }
+            if (getElementByXPath(safeXpath) === target) {
+              storedXpath = links[i].xpath;
+              break;
+            }
+          } catch (err) {}
+        }
+      }
+
+      // Tell parent to go directly into text edit mode
+      window.parent.postMessage({
+        type: 'textEditRequested',
+        payload: { xpath: storedXpath || xpath }
+      }, '*');
+    }
+
+    // --- HTML Serialization (used by text edit and image replace) ---
+    function getEditedHtml() {
+      const clone = document.documentElement.cloneNode(true);
+
+      // 1. Remove contenteditable attributes
+      clone.querySelectorAll('[contenteditable]').forEach(function(e) {
+        e.removeAttribute('contenteditable');
+        e.removeAttribute('spellcheck');
+      });
+
+      // 2. Remove injected script/style elements
+      clone.querySelectorAll('script[data-stitch-injected]').forEach(function(e) {
+        e.remove();
+      });
+      clone.querySelectorAll('style[data-stitch-injected]').forEach(function(e) {
+        e.remove();
+      });
+      // Remove prototype edit/run mode style tags by ID
+      var modeStyle = clone.querySelector('#interactive-mode-styles');
+      if (modeStyle) modeStyle.remove();
+      var runStyle = clone.querySelector('#prototype-run-styles');
+      if (runStyle) runStyle.remove();
+
+      // 3. Remove prototype interactive classes and attributes
+      var protoClasses = ['interactive-selected', 'interactive-connected',
+        'interactive-hover', 'interactive-active', 'prototype-hotspot'];
+      protoClasses.forEach(function(cls) {
+        clone.querySelectorAll('.' + cls).forEach(function(e) {
+          e.classList.remove(cls);
+        });
+      });
+      // Also strip from body
+      clone.querySelector('body')?.classList.remove('interactive-active');
+      // Remove data-interactive-label and data-interactive-reposition attributes
+      clone.querySelectorAll('[data-interactive-label]').forEach(function(e) {
+        e.removeAttribute('data-interactive-label');
+      });
+      clone.querySelectorAll('[' + REPOSITION_ATTR + ']').forEach(function(e) {
+        e.removeAttribute(REPOSITION_ATTR);
+      });
+
+      // 4. Remove editing highlight inline styles
+      clone.querySelectorAll('[style]').forEach(function(e) {
+        e.style.outline = '';
+        e.style.outlineOffset = '';
+        e.style.cursor = '';
+        if (!e.getAttribute('style')?.trim()) {
+          e.removeAttribute('style');
+        }
+      });
+
+      return '<!DOCTYPE html>' + clone.outerHTML;
+    }
+
+    // --- Message Listener ---
+    function handleMessage(event) {
+      if (!event.data || typeof event.data !== 'object') return;
+      const { type, payload } = event.data;
+      
+      if (type === 'setMode') {
+        const newMode = payload.mode; // 'run' or 'connect' (mapped from 'edit' -> 'connect')
+        if (newMode && newMode !== mode) {
+          mode = newMode;
+          if (mode === 'connect') updateConnectMode();
+          else updateRunMode();
+        }
+      } else if (type === 'setState') {
+        const newStateId = payload?.stateId;
+        if (newStateId && newStateId !== currentState) {
+          currentState = newStateId;
+          if (mode === 'run') updateRunMode();
+        }
+      } else if (type === 'updateLinks') {
+         // Debounce link updates to prevent rapid broadcasts from
+         // clearing and re-scanning hotspots repeatedly
+         links = payload.links || [];
+         if (window.__updateLinksTimer) clearTimeout(window.__updateLinksTimer);
+         window.__updateLinksTimer = setTimeout(function() {
+           window.__updateLinksTimer = null;
+           if (mode === 'run') updateRunMode();
+           else updateConnectMode();
+         }, 50);
+      } else if (type === 'showHotspots') {
+         toggleHotspots(!!payload?.show);
+      } else if (type === 'clearSelection') {
+         if (selectedElement) {
+            removeInteractiveClass(selectedElement, SELECTED_CLASS);
+            selectedElement.removeAttribute('data-interactive-label');
+            selectedElement = null;
+         }
+      } else if (type === 'enableTextEdit') {
+         // --- Direct text editing ---
+         const xpath = payload?.xpath;
+         if (!xpath) return;
+         let safeXpath = xpath;
+         if (!safeXpath.startsWith('/') && !safeXpath.startsWith('id(')) {
+           safeXpath = '//' + safeXpath;
+         }
+         const el = getElementByXPath(safeXpath);
+         if (!el || !(el instanceof HTMLElement)) return;
+
+         // Track the element being edited
+         let textEditElement = el;
+
+         // Make editable
+         textEditElement.setAttribute('contenteditable', 'true');
+         textEditElement.setAttribute('spellcheck', 'false');
+         textEditElement.style.outline = '2px solid #4287f5';
+         textEditElement.style.outlineOffset = '2px';
+         textEditElement.style.cursor = 'text';
+         textEditElement.focus();
+
+         // Select all text so user can start typing immediately
+         const range = document.createRange();
+         range.selectNodeContents(textEditElement);
+         const sel = window.getSelection();
+         if (sel) {
+           sel.removeAllRanges();
+           sel.addRange(range);
+         }
+
+         // getEditedHtml is defined at the outer scope
+
+         // Debounce text extraction to avoid O(N) DOM cloning on every keystroke
+         let textEditTimeout;
+         function sendHtml() {
+           window.parent.postMessage({
+             type: 'textChanged',
+             payload: { html: getEditedHtml() }
+           }, '*');
+         }
+         function onTextInput() {
+           clearTimeout(textEditTimeout);
+           textEditTimeout = setTimeout(sendHtml, 300);
+         }
+
+         // Cleanup on blur
+         function onTextBlur() {
+           // Flush any pending debounced update and send final text
+           clearTimeout(textEditTimeout);
+           sendHtml();
+
+           // Cleanup
+           textEditElement.removeAttribute('contenteditable');
+           textEditElement.removeAttribute('spellcheck');
+           textEditElement.style.outline = '';
+           textEditElement.style.outlineOffset = '';
+           textEditElement.style.cursor = '';
+           textEditElement.removeEventListener('input', onTextInput);
+           textEditElement.removeEventListener('blur', onTextBlur);
+
+           // Notify parent that text editing ended
+           window.parent.postMessage({
+             type: 'textEditEnded'
+           }, '*');
+         }
+
+         textEditElement.addEventListener('input', onTextInput);
+         textEditElement.addEventListener('blur', onTextBlur);
+
+         // Store cleanup for disableTextEdit message
+         window.__stitchTextEditCleanup = function() {
+           textEditElement.removeAttribute('contenteditable');
+           textEditElement.removeAttribute('spellcheck');
+           textEditElement.style.outline = '';
+           textEditElement.style.outlineOffset = '';
+           textEditElement.style.cursor = '';
+           textEditElement.removeEventListener('input', onTextInput);
+           textEditElement.removeEventListener('blur', onTextBlur);
+           textEditElement.blur();
+         };
+      } else if (type === 'disableTextEdit') {
+         if (window.__stitchTextEditCleanup) {
+           window.__stitchTextEditCleanup();
+           window.__stitchTextEditCleanup = null;
+         }
+      } else if (type === 'replaceImage') {
+         // --- Image replacement ---
+         const xpath = payload?.xpath;
+         const newSrc = payload?.src;
+         if (!xpath || !newSrc) return;
+         let safeXpath = xpath;
+         if (!safeXpath.startsWith('/') && !safeXpath.startsWith('id(')) {
+           safeXpath = '//' + safeXpath;
+         }
+         const imgEl = getElementByXPath(safeXpath);
+         if (!imgEl || !(imgEl instanceof HTMLElement)) return;
+
+         // Swap image source
+         const tag = imgEl.tagName.toLowerCase();
+         if (tag === 'img') {
+           imgEl.setAttribute('src', newSrc);
+         } else {
+           // Background image element
+           imgEl.style.backgroundImage = 'url("' + newSrc + '")';
+         }
+
+         // Send updated HTML to parent for persistence
+         window.parent.postMessage({
+           type: 'textChanged',
+           payload: { html: getEditedHtml() }
+         }, '*');
+      } else if (type === 'setInteractive') {
+         interactive = !!payload?.interactive;
+         if (!interactive) {
+           // Clear hovers when disabling
+           document.querySelectorAll('.' + HOVER_CLASS).forEach(el => {
+             removeInteractiveClass(el, HOVER_CLASS);
+             el.removeAttribute('data-interactive-label');
+           });
+         }
+       }
+    }
+
+    window.addEventListener('message', handleMessage);
+
+    // --- Initialization ---
+    document.addEventListener('mouseover', onMouseOver, true);
+    document.addEventListener('click', onClick, true); // Capture phase to prevent default
+    document.addEventListener('dblclick', onDblClick, true);
+
+    // Esc key to deselect in connect mode + space key fix for contentEditable buttons
+    function onKeyDown(e) {
+      // Fix: <button> and <a> elements have a native activation behavior on
+      // Space (fires a click). When contentEditable is active on such elements,
+      // the browser prioritises activation over text insertion. Prevent the
+      // native activation and manually insert the space character instead.
+      if (e.key === ' ' && !e.repeat) {
+        const t = e.target;
+        if (t && t.isContentEditable) {
+          e.preventDefault();
+          document.execCommand('insertText', false, ' ');
+          return;
+        }
+      }
+
+      if (e.key === 'Escape' && mode === 'connect' && selectedElement) {
+        removeInteractiveClass(selectedElement, SELECTED_CLASS);
+        selectedElement.removeAttribute('data-interactive-label');
+        selectedElement = null;
+        window.parent.postMessage({ type: 'elementDeselected' }, '*');
+      }
+    }
+    document.addEventListener('keydown', onKeyDown, true);
+
+    // Clear hover borders when mouse leaves the iframe entirely
+    function onMouseLeave() {
+      document.querySelectorAll('.' + HOVER_CLASS).forEach(el => {
+        removeInteractiveClass(el, HOVER_CLASS);
+        el.removeAttribute('data-interactive-label');
+      });
+    }
+    document.addEventListener('mouseleave', onMouseLeave);
+
+    // Cleanup function
+    window.__PROTOTYPE_V2_CLEANUP__ = function() {
+      document.removeEventListener('mouseover', onMouseOver, true);
+      document.removeEventListener('click', onClick, true);
+      document.removeEventListener('dblclick', onDblClick, true);
+      document.removeEventListener('keydown', onKeyDown, true);
+      document.removeEventListener('mouseleave', onMouseLeave);
+      window.removeEventListener('message', handleMessage);
+      // Remove styles
+      const connectStyle = document.getElementById(CONNECT_STYLE_ID);
+      if (connectStyle) connectStyle.remove();
+      const runStyle = document.getElementById(RUN_STYLE_ID);
+      if (runStyle) runStyle.remove();
+    };
+
+    // Start in default mode
+    function init() {
+      if (!document.body) {
+        // Should not happen if script is at end of body, but just in case
+        console.warn('PrototypeV2: document.body not ready during init');
+        return;
+      }
+      if (mode === 'run') updateRunMode();
+      else updateConnectMode();
+
+      // Notify parent that script is ready to receive messages (links, mode, state)
+      window.parent.postMessage({ type: 'iframe_heartbeat' }, '*');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+  })();
+
+      </script><style id="prototype-run-styles">
+        .prototype-link-hover { cursor: pointer !important; }
+        .prototype-hotspot {
+          outline: 2px dashed rgba(66, 135, 245, 0.7) !important;
+          outline-offset: 2px;
+          animation: hotspot-pulse 2s ease-in-out infinite;
+        }
+        @keyframes hotspot-pulse {
+          0%, 100% { outline-color: rgba(66, 135, 245, 0.5); }
+          50% { outline-color: rgba(66, 135, 245, 0.9); }
+        }
+      </style></head>
+<body>
+<div class="bg-mesh"></div>
+<!-- NAV -->
+<nav id="nav" class="">
+<div class="nav-brand"><img alt="Neurology Modern Logo" src="a_data/unnamed.jpg" style="height: 40px; width: auto; display: block;"></div>
+<div class="nav-links">
+<a href="#experience">Pengalaman</a>
+<a href="#education">Pendidikan</a>
+<a href="#skills">Keahlian</a>
+<a href="#training">Training</a>
+<a class="nav-btn" href="mailto:arachman.dr@gmail.com">Hubungi</a>
+</div>
+<div class="ham">
+<span></span><span></span><span></span>
+</div>
+</nav>
+<!-- HERO -->
+<section id="hero">
+<div class="hero-left">
+<div class="status-chip reveal active"><span class="dot-pulse"></span>Neurologist · Aktif Praktik</div>
+<h1 class="hero-h1 reveal active">
+      Mohammad Arief
+      <span>Rachman Kemal</span>
+</h1>
+<div class="hero-sp reveal active">Sp.N &nbsp;·&nbsp; Subsp.NIOO(K)</div>
+<p class="hero-desc reveal active">
+      Spesialis Neurologi berpengalaman di bidang <strong>Neurovaskular</strong>, <strong>Neurosonologi</strong>, dan <strong>Neuroimaging</strong>. Praktik aktif di National Brain Center Hospital Jakarta sejak 2015.
+    </p>
+<div class="stats-row reveal active">
+<div class="stat-item">
+<div class="stat-n" data-target="11">11<sup>+</sup></div>
+<div class="stat-l">Tahun Praktik</div>
+</div>
+<div class="stat-item">
+<div class="stat-n" data-target="4">4</div>
+<div class="stat-l">Rumah Sakit</div>
+</div>
+<div class="stat-item">
+<div class="stat-n" data-target="6">6</div>
+<div class="stat-l">Organisasi</div>
+</div>
+</div>
+</div>
+<div class="hero-right reveal active" style="transition-delay: 0.3s">
+<div class="photo-frame">
+<div class="photo-blob"></div>
+<div class="photo-card">
+<img alt="Professional studio portrait of dr. Budi Santoso" src="a_data_003/unnamed_002.png">
+</div>
+<div class="floating-tag prototype-link-hover">
+<div class="tag-h">Current Practice</div>
+<div class="tag-v">National Brain Center</div>
+</div>
+</div>
+</div>
+</section>
+<!-- EXPERIENCE -->
+<section id="experience">
+<div class="section-header reveal active">
+<div class="eyebrow">Karier Profesional</div>
+<h2 class="sec-h2">Pengalaman <em>Kerja</em></h2>
+<p class="sec-sub">Lebih dari satu dekade melayani di institusi kesehatan terkemuka di Indonesia dengan fokus pada neurologi vaskular.</p>
+</div>
+<div class="timeline">
+<div class="tl-item reveal active">
+<div class="tl-dot"></div>
+<div class="tl-period">2015 – Sekarang</div>
+<div class="tl-content prototype-link-hover">
+<div class="tl-hospital">National Brain Center Hospital · Jakarta</div>
+<div class="tl-role">Neurologist</div>
+<div class="tl-tags"><span class="tag">11 Tahun</span><span class="tag gold">Institusi Utama</span></div>
+<div class="tl-subs">
+<div class="tl-sub">Neurovascular &amp; Neurosonology Division (2023–Sekarang)</div>
+<div class="tl-sub">Manager of Education, Learning &amp; Development (2023–Sekarang)</div>
+<div class="tl-sub">Kepala Unit Fungsional Pendidikan (2023–Sekarang)</div>
+<div class="tl-sub">Head of Emergency Installation (2018–2021)</div>
+</div>
+</div>
+</div>
+<div class="tl-item reveal active">
+<div class="tl-dot"></div>
+<div class="tl-period">2022 – Sekarang</div>
+<div class="tl-content">
+<div class="tl-hospital">Brawijaya Hospital</div>
+<div class="tl-role">Neurologist</div>
+<div class="tl-tags"><span class="tag">4 Tahun</span></div>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-dot"></div>
+<div class="tl-period">2025 – Sekarang</div>
+<div class="tl-content">
+<div class="tl-hospital">Metropolitan Medical Centre</div>
+<div class="tl-role">Neurologist</div>
+<div class="tl-tags"><span class="tag">1 Tahun</span></div>
+</div>
+</div>
+<div class="tl-item reveal">
+<div class="tl-dot"></div>
+<div class="tl-period">2015 – 2025</div>
+<div class="tl-content">
+<div class="tl-hospital">Siloam Asri Hospital</div>
+<div class="tl-role">Neurologist</div>
+<div class="tl-tags"><span class="tag">10 Tahun</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- EDUCATION -->
+<section id="education">
+<div class="section-header reveal">
+<div class="eyebrow">Latar Belakang</div>
+<h2 class="sec-h2">Riwayat <em>Pendidikan</em></h2>
+<p class="sec-sub">Pendidikan formal yang kuat dari institusi ternama sebagai landasan keahlian klinis di bidang saraf.</p>
+</div>
+<div class="edu-grid">
+<div class="edu-card reveal">
+<div class="edu-yr-bg">08</div>
+<div class="edu-badge">Spesialisasi</div>
+<div class="edu-deg">Spesialis Neurologi<br>Sp.N, Subsp.NIOO(K)</div>
+<div class="edu-school">Universitas Indonesia · Class of 2008</div>
+</div>
+<div class="edu-card reveal" style="transition-delay: 0.2s">
+<div class="edu-yr-bg">15</div>
+<div class="edu-badge">Kedokteran Umum</div>
+<div class="edu-deg">Dokter Umum (MD)</div>
+<div class="edu-school">Universitas Kristen Indonesia · Class of 2015</div>
+</div>
+</div>
+</section>
+<!-- SKILLS -->
+<section id="skills">
+<div class="section-header reveal">
+<div class="eyebrow">Kompetensi</div>
+<h2 class="sec-h2">Keahlian &amp; <em>Organisasi</em></h2>
+</div>
+<div class="skills-container reveal">
+<div>
+<div class="skill-group-h">Spesialisasi Klinis</div>
+<div class="skill-item">
+<div class="skill-info"><span class="skill-n">Stroke &amp; Neurovaskular</span><span class="skill-p">95%</span></div>
+<div class="skill-bar"><div class="skill-progress" data-w="95"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-info"><span class="skill-n">Neurosonologi</span><span class="skill-p">90%</span></div>
+<div class="skill-bar"><div class="skill-progress" data-w="90"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-info"><span class="skill-n">Neuroimaging</span><span class="skill-p">88%</span></div>
+<div class="skill-bar"><div class="skill-progress" data-w="88"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-info"><span class="skill-n">Neurologi Emergensi</span><span class="skill-p">85%</span></div>
+<div class="skill-bar"><div class="skill-progress" data-w="85"></div></div>
+</div>
+<div class="skill-item">
+<div class="skill-info"><span class="skill-n">Manajemen Pendidikan</span><span class="skill-p">80%</span></div>
+<div class="skill-bar"><div class="skill-progress" data-w="80"></div></div>
+</div>
+</div>
+<div>
+<div class="skill-group-h">Keanggotaan Organisasi</div>
+<div class="org-list">
+<div class="org-card">
+<div class="org-name">IDI – Indonesian Doctors Association</div>
+<div class="org-year">Sejak 2008</div>
+</div>
+<div class="org-card">
+<div class="org-name">PERDOSNI &amp; CME PERDOSNI JAYA</div>
+<div class="org-year">Sejak 2015</div>
+</div>
+<div class="org-card">
+<div class="org-name">Neuroimaging Society PP PERDOSNI</div>
+<div class="org-year">Sejak 2015</div>
+</div>
+<div class="org-card">
+<div class="org-name">World Stroke Organization</div>
+<div class="org-year">Sejak 2018</div>
+</div>
+<div class="org-card">
+<div class="org-name">PERDOSNI JAYA — Sekretaris II</div>
+<div class="org-year">2019–2023</div>
+</div>
+<div class="org-card">
+<div class="org-name">Indonesia Neurology Collegium</div>
+<div class="org-year">Staff Member</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TRAINING -->
+<section id="training">
+<div class="section-header reveal">
+<div class="eyebrow">Pengembangan Profesional</div>
+<h2 class="sec-h2">Training &amp; <em>Workshop</em></h2>
+<p class="sec-sub">Komitmen berkelanjutan pada ilmu neurologi modern melalui partisipasi di kancah global.</p>
+</div>
+<div class="training-grid reveal">
+<div class="tr-card">
+<div class="tr-meta"><span class="tr-year">2008</span><span class="tr-loc">Jakarta</span></div>
+<div class="tr-title">Neurosonology Basic Course — PERDOSNI JAYA</div>
+</div>
+<div class="tr-card">
+<div class="tr-meta"><span class="tr-year">2010</span><span class="tr-loc">Jakarta</span></div>
+<div class="tr-title">Neurosonology Advanced Course — PERDOSNI JAYA</div>
+</div>
+<div class="tr-card">
+<div class="tr-meta"><span class="tr-year">2011</span><span class="tr-loc">USA</span></div>
+<div class="tr-title">ASNC — American Society of Neuroimaging</div>
+</div>
+<div class="tr-card">
+<div class="tr-meta"><span class="tr-year">2013</span><span class="tr-loc">Singapura</span></div>
+<div class="tr-title">Neurosonology Training — NUH Singapore</div>
+</div>
+<div class="tr-card">
+<div class="tr-meta"><span class="tr-year">2018</span><span class="tr-loc">Aceh</span></div>
+<div class="tr-title">Workshop Instructor — PIN Perdossi Aceh</div>
+</div>
+<div class="tr-card">
+<div class="tr-meta"><span class="tr-year">2021</span><span class="tr-loc">Nasional</span></div>
+<div class="tr-title">National Speaker — Mukernas Perdossi</div>
+</div>
+<div class="tr-card">
+<div class="tr-meta"><span class="tr-year">2024</span><span class="tr-loc">Australia</span></div>
+<div class="tr-title">Neurology &amp; Stroke Training — Royal Melbourne Hospital</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div class="footer-top reveal">
+<div>
+<div class="foot-logo">dr. Arief Kemal<span>.</span></div>
+<div class="foot-tagline">Spesialis Neurologi (Saraf) · Subspesialis NIOO(K)</div>
+</div>
+<div class="foot-contact">
+<a class="foot-email" href="mailto:arachman.dr@gmail.com">arachman.dr@gmail.com</a>
+<div class="foot-addr">Jakarta, Indonesia</div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2025 dr. Mohammad Arief Rachman Kemal. All Rights Reserved.</span>
+<span>National Brain Center Hospital (RS Pusat Otak Nasional)</span>
+</div>
+</footer>
+<script>
+// ——— NAV SCROLL ———
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ——— REVEAL ON SCROLL ———
+const observerOptions = { threshold: 0.1 };
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+      
+      // If it's a skill progress bar, trigger width animation
+      const skillBars = entry.target.querySelectorAll('.skill-progress');
+      skillBars.forEach(bar => {
+        bar.style.width = bar.getAttribute('data-w') + '%';
+      });
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ——— COUNTER ANIMATION ———
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.getAttribute('data-target'));
+      let count = 0;
+      const speed = 2000 / target;
+      
+      const updateCount = () => {
+        if (count < target) {
+          count++;
+          const sup = el.querySelector('sup') ? el.querySelector('sup').outerHTML : '';
+          el.innerHTML = count + sup;
+          setTimeout(updateCount, speed);
+        }
+      };
+      updateCount();
+      countObserver.unobserve(el);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.stat-n').forEach(el => countObserver.observe(el));
+</script>
+</body></html>
